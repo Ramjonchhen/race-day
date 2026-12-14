@@ -1,5 +1,8 @@
 import { validatedNodeEnv } from "./nodeEnvConfig";
-import { validateEnvPortValue, validateMissingEnvVariable } from "./envValidators";
+import {
+  validateEnvPortValue,
+  validateMissingEnvVariable,
+} from "./envValidators";
 
 // DATABASE CONFIG ENV VALIDATIONS
 const validatedDbHost = validateMissingEnvVariable("DATABASE_HOST");
@@ -12,10 +15,10 @@ const validatedDbPassword = validateMissingEnvVariable("DATABASE_PASSWORD");
 const validatedDbPort = validateEnvPortValue("DATABASE_PORT");
 
 export const dbConfig = {
-    NODE_ENV: validatedNodeEnv,
-    HOST: validatedDbHost,
-    NAME: validatedDbName,
-    USER: validatedDbUser,
-    PASSWORD : validatedDbPassword,
-    PORT: validatedDbPort,
-}
+  NODE_ENV: validatedNodeEnv,
+  HOST: validatedDbHost,
+  NAME: validatedDbName,
+  USER: validatedDbUser,
+  PASSWORD: validatedDbPassword,
+  PORT: validatedDbPort,
+};
