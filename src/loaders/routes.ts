@@ -1,7 +1,10 @@
 import express, { type Request, type Response } from "express";
+import { authRoutes } from "../auth/auth.routes";
 
-export const globalRouter = express.Router();
+export const apiRouter = express.Router();
 
-globalRouter.get("/health", (_req: Request, res: Response) => {
-    return res.json({ status: "healthy" })
-})
+apiRouter.use("/auth", authRoutes);
+
+apiRouter.get("/health", (_req: Request, res: Response) => {
+  return res.json({ status: "healthy" });
+});
