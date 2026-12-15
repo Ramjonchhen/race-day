@@ -12,7 +12,7 @@
     "dev:run": "node --env-file=.env.dev --watch dist/index.js",
     "format": "prettier . --write",
     "lint": "eslint .",
-    "seed:initial": "npm rum build && node --env-file=.env.dev dist/db/seeds/initial.js",
+    "seed:initial": "npm run build && node --env-file=.env.dev dist/db/seeds/initial.js",
     "migration:run": "npm run build && node --env-file=.env.dev node_modules/typeorm/cli.js migration:run --dataSource dist/loaders/database.js",
     "migration:revert": "npm run build && node --env-file=.env.dev node_modules/typeorm/cli.js migration:revert --dataSource dist/loaders/database.js"
   },

@@ -111,13 +111,13 @@ Rejected: Node's built-in crypto.argon2 module. Using it would have resulted in 
 
 ## 19: Can staff read their races' registrations?
 
-Choice: Yes, owners and organizers of the race's club can view its registrations
-Why: It's a general functionality to view who has registered for the race they organize. Along with authorized club organizers editing their club race details. They can view its registrations too, scoped to the club's races and not race registrations of other clubs. And, a runner can always read their own registrations too.
+Choice: Yes, owners and organizers of the race's club can view its registrations. And a runner can always read their own registrations too.
+Why: It's a general functionality to view who has registered for the race they organize. Along with authorized club organizers editing their club race details. They can view its registrations too, scoped to the club's races and not race registrations of other clubs.
 Rejected: Club organizers themselves not being able to view registrations; disabling this will lead to disabling one of the most general tasks race organizers do.
 
 ## 20. JWT Library
 
 Choice: jsonwebtoken
-Why: A simple API that does only JWT & easy to use.
-Rejected: jose: although it has zero dependencies, built-in types and active releases, chose jsonwebtoken for ease of use
-Revisit If: If we want one extra less type dependency, and want to secure from supply-chain risk we might switch to jose package.
+Why: A simple API that does only JWT. jsonwebtoken signs and verifies with one plain call and takes your secret as it is.
+Rejected: jose: although it has zero dependencies, built-in types, and active releases, jose's calls are all async and need the secret turned into bytes first, while jsonwebtoken provides a plain call with a plain secret.
+Revisit If: If we have 0 dependencies instead of 10, and built-in types, we might switch to the jose package.

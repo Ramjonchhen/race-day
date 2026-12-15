@@ -72,13 +72,22 @@ npm run migration:run
 
 _(You can also revert migrations later using `npm run migration:revert`.)_
 
-> **Note:** After running migrations to seed the data on the database you can use execute the npm script seed:initial as:
+### 6. Seed Test Data
+
+After running migrations to seed the data on the database you can run the npm script seed:initial as:
 
 ```bash
 npm run seed:initial
 ```
 
-### 6. Start the Development Server
+The test seed data that is inserted is as:
+
+User: User A / User B / User C ( along with the password check it out )
+Clubs / Races / Memberships & Registrations data, check it out on [Seeding Script](./src/db/seeds/initial.ts)
+
+> **Note:** The seed script deletes all the previous data present as the first step, ensure important data backup before executing the script.
+
+### 7. Start the Development Server
 
 This project uses two separate terminal processes during development: one to watch and compile TypeScript, and another to run the compiled server.
 
@@ -92,7 +101,7 @@ This project uses two separate terminal processes during development: one to wat
    ```
    _(Ensure `dev:compile` has generated the `dist/` folder before starting `dev:run`.)_
 
-### 7. Verify the Setup
+### 8. Verify the Setup
 
 Once the server is running without errors, test the health endpoint:
 

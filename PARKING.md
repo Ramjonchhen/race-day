@@ -12,6 +12,7 @@ DB:
 updating the updated_at column date on row update
 Difficulty on removing ENUM data type and it's alternative: text column with CHECK constraint
 Step5 Extras: CTEs and materialized views
+uppercase letters in emails
 
 Product Ideas:
 Some extra column fields for various table such as
