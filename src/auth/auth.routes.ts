@@ -1,13 +1,24 @@
 import express, { NextFunction, type Request, type Response } from "express";
-import { loginReqBody, loginReqBodySchema } from "./auth.schemas";
+import { LoginReqBody, loginReqBodySchema } from "./auth.schemas";
 import { hashPassword, verifyPassword } from "./password";
 import { generateJWT } from "./jwt";
 import { verifyReqToken } from "./auth.middleware";
 import { getUserByEmail } from "../user/user.repository";
 import { serverConfig } from "../config/serverConfig";
-import { cookieName, cookieTokenLifeMS } from "./constants";
+import { cookieName, tokenLifeSeconds } from "./constants";
 
 export const authRoutes = express.Router();
+
+//  dummy has password to verify in case the email doesn't matches & to prevent timing attack
+let dummyPasswordHash = "";
+
+hashPassword("dummyHashToPreventTimingAttack")
+  .then((data) => {
+    dummyPasswordHash = data;
+  })
+  .catch((err) => {
+    console.error("get dummy hash password err is: ", err);
+  });
 
 authRoutes.post(
   "/login",
@@ -29,12 +40,8 @@ authRoutes.post(
     }
   },
   async (req: Request, res: Response) => {
-    const reqBody = req.body as loginReqBody;
+    const reqBody = req.body as LoginReqBody;
     const dbUser = await getUserByEmail(reqBody.email);
-    //  dummy has password to verify in case the email doesn't matches & to prevent timing attack
-    const dummyPasswordHash = await hashPassword(
-      "dummyHashToPreventTimingAttack",
-    );
 
     if (!dbUser) {
       await verifyPassword({
@@ -60,12 +67,12 @@ authRoutes.post(
       httpOnly: true,
       secure: serverConfig.ENV === "production",
       sameSite: "lax",
-      maxAge: cookieTokenLifeMS,
+      maxAge: tokenLifeSeconds * 1000, // express counts in ms
     });
     res.json({ message: "Login Successful" });
   },
 );
 
-authRoutes.get("/test-cookie", verifyReqToken, (req, res) => {
+authRoutes.get("/me", verifyReqToken, (req, res) => {
   res.json({ user: req.user });
 });
