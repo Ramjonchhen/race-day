@@ -8,7 +8,8 @@ export async function verifyReqToken(
   res: Response,
   next: NextFunction,
 ) {
-  const accessToken = req.cookies[cookieName] as string;
+  const accessToken = req.cookies[cookieName] as unknown;
+
   if (!accessToken) {
     console.error("Unauthorized: Missing Cookie");
     return res
@@ -16,6 +17,12 @@ export async function verifyReqToken(
       .json({ message: "Unauthorized: Authorization Failed" });
   }
 
+  if (typeof accessToken !== "string") {
+    console.error("Unauthorized: Invalid access token");
+    return res
+      .status(401)
+      .json({ message: "Unauthorized: Authorization Failed" });
+  }
   const decodedJWT = verifyJWT(accessToken);
 
   if (!decodedJWT) {
