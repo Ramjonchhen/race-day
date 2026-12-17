@@ -9,16 +9,8 @@ import { cookieName, tokenLifeSeconds } from "./constants";
 
 export const authRoutes = express.Router();
 
-//  dummy has password to verify in case the email doesn't matches & to prevent timing attack
-let dummyPasswordHash = "";
-
-hashPassword("dummyHashToPreventTimingAttack")
-  .then((data) => {
-    dummyPasswordHash = data;
-  })
-  .catch((err) => {
-    console.error("get dummy hash password err is: ", err);
-  });
+// Runs once, when this file is first imported. Keep the promise, not the result.
+const dummyHashPromise = hashPassword("dummyHashToPreventTimingAttack");
 
 authRoutes.post(
   "/login",
@@ -45,7 +37,7 @@ authRoutes.post(
 
     if (!dbUser) {
       await verifyPassword({
-        storedHash: dummyPasswordHash,
+        storedHash: await dummyHashPromise, // waits only if the hash isn't ready yet
         plainPassword: reqBody.password,
       });
       return res
