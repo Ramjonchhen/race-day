@@ -109,15 +109,15 @@ Choice: Argon2id through Argon2 Package
 Why: OWASP suggests Argon2id as the first hashing algorithm; we are choosing the package version over the native one for ease of use
 Rejected: Node's built-in crypto.argon2 module. Using it would have resulted in one less package, but it still provides the hash and salt differently, and we would have to write a separate verifying function. To remove overhead, we used the package Argon2 instead.
 
-## 19: Can staff read their races' registrations?
+## 19. Can staff read their races' registrations?
 
-Choice: Yes, owners and organizers of the race's club can view its registrations. And a runner can always read their own registrations too.
-Why: It's a general functionality to view who has registered for the race they organize. Along with authorized club organizers editing their club race details. They can view its registrations too, scoped to the club's races and not race registrations of other clubs.
-Rejected: Club organizers themselves not being able to view registrations; disabling this will lead to disabling one of the most general tasks race organizers do.
+Choice: Yes. Owners and organizers of a race's club can read that race's registrations. A runner can always read their own registrations.
+Why: Organizers need the list of registered runners to run their race. They only see their own club's races, never another club's. Runners need to see their own entries.
+Rejected: Hiding registrations from organizers. It would block one of the most common tasks they do.
 
 ## 20. JWT Library
 
 Choice: jsonwebtoken
-Why: A simple API that does only JWT. jsonwebtoken signs and verifies with one plain call and takes your secret as it is.
-Rejected: jose: although it has zero dependencies, built-in types, and active releases, jose's calls are all async and need the secret turned into bytes first, while jsonwebtoken provides a plain call with a plain secret.
-Revisit If: If we have 0 dependencies instead of 10, and built-in types, we might switch to the jose package.
+Why: It does only JWTs, with a simple API: one plain call to sign and one to verify, using the secret string as it is.
+Rejected: jose. It has 0 dependencies (jsonwebtoken has 10), built-in types and more active releases, but every call is async and the secret must be turned into bytes first. We only need to sign and verify, so the simpler API wins for now.
+Revisit If: We want fewer third-party packages in the app (less supply-chain risk), or we need something only jose does, such as encrypted tokens (JWE) or keys fetched from another service (JWKS).

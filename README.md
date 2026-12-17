@@ -74,18 +74,21 @@ _(You can also revert migrations later using `npm run migration:revert`.)_
 
 ### 6. Seed Test Data
 
-After running migrations to seed the data on the database you can run the npm script seed:initial as:
+Load test users, clubs and races. Run this after the migrations:
 
 ```bash
 npm run seed:initial
 ```
 
-The test seed data that is inserted is as:
+| User   | Email              | Role                                   |
+| ------ | ------------------ | -------------------------------------- |
+| User A | user-a@raceday.com | Owner of Club A, registered for Race A |
+| User B | user-b@raceday.com | Owner of Club B                        |
+| User C | user-c@raceday.com | Runner in Club A                       |
 
-User: User A / User B / User C ( along with the password check it out )
-Clubs / Races / Memberships & Registrations data, check it out on [Seeding Script](./src/db/seeds/initial.ts)
+All three users have the password `testScriptPassword`. Race A belongs to Club A, and Race B to Club B. See [the seed script](./src/db/seeds/initial.ts) for the details.
 
-> **Note:** The seed script deletes all the previous data present as the first step, ensure important data backup before executing the script.
+> **Warning:** The seed script deletes all existing data first. It only runs when `NODE_ENV` is `development`.
 
 ### 7. Start the Development Server
 
