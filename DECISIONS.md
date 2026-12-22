@@ -121,3 +121,15 @@ Choice: jsonwebtoken
 Why: It does only JWTs, with a simple API: one plain call to sign and one to verify, using the secret string as it is.
 Rejected: jose. It has 0 dependencies (jsonwebtoken has 10), built-in types and more active releases, but every call is async and the secret must be turned into bytes first. We only need to sign and verify, so the simpler API wins for now.
 Revisit If: We want fewer third-party packages in the app (less supply-chain risk), or we need something only jose does, such as encrypted tokens (JWE) or keys fetched from another service (JWKS).
+
+## 21. Test stack
+
+Choice: Jest + ts-jest + Supertest
+Why: Jest is one tool for finding and running tests, with expect, fakes and coverage built in. ts-jest turns each TypeScript test, and every file it imports, into JavaScript in memory using the real TypeScript compiler and our tsconfig.json, so type errors fail the test and TypeORM's decorator metadata is kept. Supertest sends requests to our Express app on a free port, so we never manage ports.
+Rejected:
+- Mocha: only runs tests; we would add Chai, Sinon and a coverage tool.
+- Vitest: needs an extra plugin (SWC) to keep the decorator metadata TypeORM needs.
+- node:test: Node only strips types, so no type checks and no decorator metadata without a build step.
+- Babel: strips types without checking them, and drops the decorator metadata.
+- plain fetch: works, but we would start and stop the test server ourselves.
+Revisit If: we move to TypeScript 7, because ts-jest needs the TypeScript compiler API (see Decision 5), or we drop TypeORM's decorators, which would make Vitest or node:test simple options.

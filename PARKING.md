@@ -7,6 +7,8 @@ Barrel Import/Export
 Graceful shutdown
 the same "instanceof Error → stack" block now lives in database.ts, express.ts, loaders/index.ts, src/index.ts
 Refresh Tokens
+test files in dist/
+testing through jest only starts from the npm test script as an env variable is provided from 
 
 DB:
 updating the updated_at column date on row update
