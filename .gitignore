@@ -4,7 +4,8 @@ dist/
 # Ignore all environment variable
 .env*
 
-# Skip ignoring the .env.example file
+# Skip ignoring the .env.example / .env.test file
 !.env.example
+!.env.test
 
 .DS_Store

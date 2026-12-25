@@ -128,3 +128,6 @@ Instead of creating a new container every time you work on the project, reuse th
   ```bash
   docker restart race-day-db
   ```
+
+## Executing Tests
+Tests are executed through the npm test script. It loads the .env.test in the script, which holds fake values; adjust accordingly.
