@@ -4,8 +4,16 @@ import { DataSource } from "typeorm";
 import { dbConfig } from "../config/dbConfig";
 import path from "node:path";
 
-const migrationsPath = path.join(__dirname, "../db/migrations/*.js");
-const entitiesPath = path.join(__dirname, "../db/entities/*.entity.js");
+// ".ts" when ts-jest runs this file from src/, ".js" when Node runs it from dist/
+const executingFileExtension = path.extname(__filename);
+const migrationsPath = path.join(
+  __dirname,
+  `../db/migrations/*${executingFileExtension}`,
+);
+const entitiesPath = path.join(
+  __dirname,
+  `../db/entities/*.entity${executingFileExtension}`,
+);
 
 // setting the timeout time for DB a 7sec = 7000ms
 // having a common ground which suits for realistic production scenario as well

@@ -127,9 +127,21 @@ Revisit If: We want fewer third-party packages in the app (less supply-chain ris
 Choice: Jest + ts-jest + Supertest
 Why: Jest is one tool for finding and running tests, with expect, fakes and coverage built in. ts-jest turns each TypeScript test, and every file it imports, into JavaScript in memory using the real TypeScript compiler and our tsconfig.json, so type errors fail the test and TypeORM's decorator metadata is kept. Supertest sends requests to our Express app on a free port, so we never manage ports.
 Rejected:
+
 - Mocha: only runs tests; we would add Chai, Sinon and a coverage tool.
 - Vitest: needs an extra plugin (SWC) to keep the decorator metadata TypeORM needs.
 - node:test: Node only strips types, so no type checks and no decorator metadata without a build step.
 - Babel: strips types without checking them, and drops the decorator metadata.
 - plain fetch: works, but we would start and stop the test server ourselves.
-Revisit If: we move to TypeScript 7, because ts-jest needs the TypeScript compiler API (see Decision 5), or we drop TypeORM's decorators, which would make Vitest or node:test simple options.
+  Revisit If: we move to TypeScript 7, because ts-jest needs the TypeScript compiler API (see Decision 5), or we drop TypeORM's decorators, which would make Vitest or node:test simple options.
+
+## 22. How the test database gets its tables
+
+Choice: Jest's globalSetup runs our migrations with AppDataSource.runMigrations(), once before all test files.
+Why: The test tables come from the same migrations as dev and production, so a broken migration stops the test run. It needs no build: ts-jest translates the .ts migrations in memory, and database.ts looks for .ts or .js files depending on which one it is running as.
+Rejected:
+
+- synchronize: true: builds the tables from the entities and ignores the migrations, so our migrations would never be tested.
+- TypeORM CLI before Jest: needs a fresh dist/ build every time. One run took 2.92 s, against 1.40 s for Jest alone.
+
+Revisit If: needing a database for every run starts to hurt. Every run now needs Postgres and raceday_test, even the JWT tests. Then we split Jest into two projects, unit and integration.

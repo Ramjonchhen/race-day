@@ -129,5 +129,30 @@ Instead of creating a new container every time you work on the project, reuse th
   docker restart race-day-db
   ```
 
-## Executing Tests
-Tests are executed through the npm test script. It loads the .env.test in the script, which holds fake values; adjust accordingly.
+---
+
+## Running the Tests
+
+The tests use their own database, `raceday_test`, so they never touch your dev data. Their settings are in `.env.test`, which is committed because it only holds fake, local values.
+
+### 1. Create the Test Database (Only Once)
+
+Make sure the `race-day-db` container is running, then create the database inside it:
+
+```bash
+docker exec race-day-db psql -U raceday -c "create database raceday_test"
+```
+
+It prints `CREATE DATABASE` when it works.
+
+### 2. Run the Tests
+
+```bash
+# All tests
+npm test
+
+# Only one file
+npm test -- src/auth/jwt.test.ts
+```
+
+> **Note:** You don't need to run the migrations yourself. Jest applies them to `raceday_test` before the tests start. If you see `database "raceday_test" does not exist`, do Step 1 first.
