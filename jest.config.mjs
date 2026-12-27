@@ -9,5 +9,5 @@ export default defineConfig({
   // only look for TS test files in src and ignore dist
   roots: ["<rootDir>/src/"],
   // runs once before all test files: applies our migrations to raceday_test
-  globalSetup: "<rootDir>/src/jestGlobalSetup.ts",
+  globalSetup: "<rootDir>/src/test/jestGlobalSetup.ts",
 });

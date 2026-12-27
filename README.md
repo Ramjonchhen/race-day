@@ -133,6 +133,8 @@ Instead of creating a new container every time you work on the project, reuse th
 
 ## Running the Tests
 
+Before running the tests, ensure the first steps 1–3 of How to Get Started is done.
+
 The tests use their own database, `raceday_test`, so they never touch your dev data. Their settings are in `.env.test`, which is committed because it only holds fake, local values.
 
 ### 1. Create the Test Database (Only Once)

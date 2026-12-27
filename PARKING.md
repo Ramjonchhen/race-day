@@ -8,6 +8,7 @@ Graceful shutdown
 the same "instanceof Error → stack" block now lives in database.ts, express.ts, loaders/index.ts, src/index.ts
 Refresh Tokens
 test files in dist/
+Two Jest projects, unit and integration (Decision 22)
 
 DB:
 updating the updated_at column date on row update
