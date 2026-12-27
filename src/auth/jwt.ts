@@ -18,7 +18,7 @@ export function verifyJWT(token: string) {
     }
     return jwtParseResults.data;
   } catch (err: unknown) {
-    if (err instanceof jwt.JsonWebTokenError) {
+    if (err instanceof jwt.JsonWebTokenError || err instanceof SyntaxError) {
       return null;
     }
     throw err;
