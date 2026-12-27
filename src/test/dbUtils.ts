@@ -8,7 +8,7 @@ import { validatedNodeEnv } from "../config/nodeEnvConfig";
 import { dbConfig } from "../config/dbConfig";
 
 export async function clearTableEntries(appDataSource: DataSource) {
-  if (validatedNodeEnv !== "test" && dbConfig.NAME !== "raceday_test") {
+  if (validatedNodeEnv !== "test" || dbConfig.NAME !== "raceday_test") {
     console.log(
       "Exiting: clearTableEntries can only be executed in the test environment",
     );
