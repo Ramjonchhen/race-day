@@ -17,8 +17,14 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   const isError = err instanceof Error;
   if (isError) {
     console.error(err.stack);
+    if ("status" in err && typeof err.status === "number") {
+      const errStatus = err.status;
+      if (errStatus && errStatus >= 400 && errStatus <= 499) {
+        return res.status(errStatus).json({ message: "Bad Request" });
+      }
+    }
   } else {
     console.error(err);
   }
-  res.status(500).json({ msg: "Internal Server Error" });
+  res.status(500).json({ message: "Internal Server Error" });
 });
