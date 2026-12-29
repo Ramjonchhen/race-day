@@ -1,4 +1,4 @@
-import express, { NextFunction, type Request, type Response } from "express";
+import express, { type Request, type Response } from "express";
 import { LoginReqBody, loginReqBodySchema } from "./auth.schemas";
 import { hashPassword, verifyPassword } from "./password";
 import { generateJWT } from "./jwt";
@@ -6,6 +6,7 @@ import { verifyReqToken } from "./auth.middleware";
 import { getUserByEmail } from "../user/user.repository";
 import { serverConfig } from "../config/serverConfig";
 import { cookieName, tokenLifeSeconds } from "./constants";
+import { validateRequest } from "../middlewares/validateRequest";
 
 export const authRoutes = express.Router();
 
@@ -14,23 +15,7 @@ const dummyHashPromise = hashPassword("dummyHashToPreventTimingAttack");
 
 authRoutes.post(
   "/login",
-  (req: Request, res: Response, next: NextFunction) => {
-    const parsingResults = loginReqBodySchema.safeParse(req.body);
-    if (parsingResults.success) {
-      req.body = parsingResults.data;
-      next();
-    } else {
-      let validationErr = "";
-      parsingResults.error.issues.forEach((err) => {
-        const errPath = (err.path?.[0] as string) ?? "";
-        validationErr = validationErr + errPath + ": " + err.message + " ";
-      });
-      res.status(422).json({
-        message: "Req Body Validation Error",
-        validationErr,
-      });
-    }
-  },
+  validateRequest({ bodyZodSchema: loginReqBodySchema }),
   async (req: Request, res: Response) => {
     const reqBody = req.body as LoginReqBody;
     const dbUser = await getUserByEmail(reqBody.email);

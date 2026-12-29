@@ -9,6 +9,8 @@ the same "instanceof Error → stack" block now lives in database.ts, express.ts
 Refresh Tokens
 test files in dist/
 Two Jest projects, unit and integration (Decision 22)
+Express RequestHandler carrying validated schema's type
+res.locals for converted values in request
 
 DB:
 updating the updated_at column date on row update
