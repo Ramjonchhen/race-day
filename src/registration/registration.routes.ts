@@ -11,7 +11,10 @@ registrationRoutes.get(
   verifyReqToken,
   validateRequest({ paramsZodSchema: reqParamId }),
   async (req: Request, res: Response) => {
-    const registration = await getRegistrationById(req.params.id as string);
+    const registration = await getRegistrationById({
+      registrationId: req.params.id as string,
+      userId: req.user?.id ?? "",
+    });
     if (!registration) {
       return res
         .status(404)

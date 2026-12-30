@@ -8,6 +8,7 @@ import {
   updateRaceDetails,
 } from "./race.repository";
 import { reqParamId } from "../common/schemas";
+import { requireRaceOrganizer } from "./race.middleware";
 
 export const racesRoutes = express.Router();
 
@@ -28,6 +29,7 @@ racesRoutes.get(
   "/:id/registrations",
   verifyReqToken,
   validateRequest({ paramsZodSchema: reqParamId }),
+  requireRaceOrganizer(),
   async (req: Request, res: Response) => {
     const raceId = req.params.id as string;
     const raceRegistrations = await getRaceWithRegistrations(raceId);
@@ -47,6 +49,7 @@ racesRoutes.patch(
     paramsZodSchema: reqParamId,
     bodyZodSchema: updateRaceReqBody,
   }),
+  requireRaceOrganizer(),
   async (req: Request, res: Response) => {
     const raceId = req.params.id as string;
 

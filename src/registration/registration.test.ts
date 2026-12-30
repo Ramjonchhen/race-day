@@ -7,6 +7,7 @@ import {
 } from "../db/seeds/db";
 import { app } from "../loaders/express";
 import { LoginReqBody } from "../auth/auth.schemas";
+import { Registration } from "../db/entities/registration.entity";
 
 let insertedData: InitialSeedDataInserted;
 
@@ -37,12 +38,14 @@ describe("Registration Route Integration Tests: ", () => {
   });
 
   test("returns 200 for User A viewing own registrations", async () => {
+    const registrationId =
+      insertedData.registrations.dbRaceAUserARegistration.id;
     const agent = request.agent(app);
     await agent.post("/auth/login").send(userALoginCred);
-    const res = await agent.get(
-      `/registrations/${insertedData.registrations.dbRaceAUserARegistration.id}`,
-    );
+    const res = await agent.get(`/registrations/${registrationId}`);
     expect(res.statusCode).toBe(200);
+    const resBody = res.body as { data: Registration };
+    expect(resBody.data.id).toBe(registrationId);
   });
 });
 

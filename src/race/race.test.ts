@@ -30,12 +30,12 @@ beforeAll(async () => {
 
 describe("Race Routes Security & Integration Tests", () => {
   describe("GET /races/:id Route Tests: ", () => {
-    test("return 404 for a unknown race", async () => {
+    test("returns 404 for an unknown race", async () => {
       const res = await request(app).get(`/races/${randomUUID()}`);
       expect(res.status).toBe(404);
     });
 
-    test("return 200 for an existing race", async () => {
+    test("returns 200 for an existing race", async () => {
       const res = await request(app).get(
         `/races/${insertedData.races.dbRaceA.id}`,
       );
@@ -77,7 +77,7 @@ describe("Race Routes Security & Integration Tests", () => {
     expect(res.statusCode).toBe(403);
   });
 
-  test("return 200 for User A ( Club A Owner ) editing own Club's Race A", async () => {
+  test("returns 200 for User A ( Club A Owner ) editing own Club's Race A", async () => {
     const agent = request.agent(app);
     await agent.post("/auth/login").send(userALoginCred);
     const updatingName = `Race A ${randomUUID()}`;
@@ -87,6 +87,16 @@ describe("Race Routes Security & Integration Tests", () => {
     expect(res.statusCode).toBe(200);
     const resBody = res.body as { data: Race };
     expect(resBody.data.name).toBe(updatingName);
+  });
+
+  test("returns 200 for User A ( Club A Owner ) viewing own Club's Race A Registrations", async () => {
+    const agent = request.agent(app);
+    await agent.post("/auth/login").send(userALoginCred);
+    const raceAId = insertedData.races.dbRaceA.id;
+    const res = await agent.get(`/races/${raceAId}/registrations`);
+    const resBody = res.body as { data: Race };
+    expect(res.status).toBe(200);
+    expect(resBody.data.id).toBe(raceAId);
   });
 });
 
