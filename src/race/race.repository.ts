@@ -4,7 +4,7 @@ import { UpdateRaceBodyType } from "./race.schemas";
 
 const raceRepository = AppDataSource.getRepository(Race);
 
-async function getRaceById(raceId: string) {
+export async function getRaceById(raceId: string) {
   return await raceRepository.findOne({ where: { id: raceId } });
 }
 

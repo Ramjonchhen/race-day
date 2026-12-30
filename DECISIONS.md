@@ -145,3 +145,15 @@ Rejected:
 - TypeORM CLI before Jest: needs a fresh dist/ build every time. One run took 2.92 s, against 1.40 s for Jest alone.
 
 Revisit If: needing a database for every run starts to hurt. Every run now needs Postgres and raceday_test, even the JWT tests. Then we split Jest into two projects, unit and integration.
+
+## 23. When do we send 404 and when 403?
+
+Choice: 404 when the thing isn't yours or your club's. 403 when it is your club's, but your role can't do this.
+Why: A 403 says "this exists, but not for you". For a private thing, like a registration, that is already a leak. A runner knows their own club's races, so there a 403 is honest and hides nothing.
+Races are public (Decision 13), so a 404 on another club's race hides no secret. We still use it, so that every staff route follows one rule.
+Rejected:
+
+- 403 for everything: it confirms which ids are real.
+- 404 for everything: a runner would think their own club's race is missing.
+
+Revisit If: a club needs staff from another club to help with its race.

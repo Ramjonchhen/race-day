@@ -2,11 +2,28 @@ import express, { type Request, type Response } from "express";
 import { verifyReqToken } from "../auth/auth.middleware";
 import { validateRequest } from "../middlewares/validateRequest";
 import { UpdateRaceBodyType, updateRaceReqBody } from "./race.schemas";
-import { getRaceWithRegistrations, updateRaceDetails } from "./race.repository";
+import {
+  getRaceById,
+  getRaceWithRegistrations,
+  updateRaceDetails,
+} from "./race.repository";
 import { reqParamId } from "../common/schemas";
 
-export const racesRoutes = express.Router({});
+export const racesRoutes = express.Router();
 
+racesRoutes.get(
+  "/:id",
+  validateRequest({ paramsZodSchema: reqParamId }),
+  async (req: Request, res: Response) => {
+    const race = await getRaceById(req.params.id as string);
+    if (!race) {
+      return res
+        .status(404)
+        .json({ message: "Race with given ID was not found" });
+    }
+    res.status(200).json({ data: race });
+  },
+);
 racesRoutes.get(
   "/:id/registrations",
   verifyReqToken,
