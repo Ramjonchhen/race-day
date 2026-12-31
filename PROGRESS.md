@@ -20,3 +20,30 @@
 **Start Step 1 with:** lint and format (with the floating-promise rule), the listen-callback fix, then OWASP API item 1 (BOLA). Every Break starts with a written question.
 
 **Full Step 0 report** (grades, corrections, knowledge base): https://claude.ai/artifact/1t9qZhARosJtQYXT43Pbs5
+
+## Step 1: Authorization (done 31 Dec 2026)
+
+**Built:** Login with a JWT in an HttpOnly, SameSite=Lax cookie. Memberships with three roles: owner, organizer, runner. One reusable Zod middleware. `requireRaceRole`, which reads a user's role for a race with one join. Jest and Supertest on a real test database: 31 tests.
+
+**Decisions:** 23 in DECISIONS.md. Key ones: 404 when it isn't yours, 403 when it is your club's but your role can't do it (23); races are public (13); migrations run and tables are emptied once before the tests (22). Order on every route: login, validation, role.
+
+**Bugs caused, each with a red test first:**
+
+- An owner could rename another club's race. Fixed with the role middleware: 404.
+- A runner could edit a race and list its registrations, emails included. Same fix: 403.
+- Any user could open any registration. Fixed with the user id inside the query: 404.
+
+**Bugs found on the way:**
+
+- `next()` inside a loop: the owner got 403, but the race was still renamed.
+- Role middleware on the wrong route: everybody got 404. Only the owner's 200 test showed it.
+- `res.send(200).json()`: the body was `200`.
+- `&&` instead of `||` in the test cleanup guard: it could empty the development database.
+
+**Prove:** an unknown race and another club's race give the same status and the same body.
+
+**Weak spots:** SQL joins (start from the columns, not the diagram), cookies and CSRF, mixing up 401, 403 and 404, answers without their limit.
+
+**Still open:** the IDOR step in auth-journey, as the fourth post.
+
+**Start Step 2 with:** a fast read of the Transactions chapter in Designing Data-Intensive Applications. Then answer in writing: 100 runners register for 50 places at the same moment. What happens, and why?
