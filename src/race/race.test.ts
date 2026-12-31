@@ -98,6 +98,26 @@ describe("Race Routes Security & Integration Tests", () => {
     expect(res.status).toBe(200);
     expect(resBody.data.id).toBe(raceAId);
   });
+
+  test("returns same response status & body for User A ( Club A Owner ) editing an unknown race & Race B", async () => {
+    const agent = request.agent(app);
+    await agent.post("/auth/login").send(userALoginCred);
+
+    const randomRaceID = randomUUID();
+    const unknownRaceUpdateRes = await agent
+      .patch(`/races/${randomRaceID}`)
+      .send({ name: "Unknown Race Updated by other's club organizer" });
+
+    const raceBId = insertedData.races.dbRaceB.id;
+    const raceBUpdateRes = await agent
+      .patch(`/races/${raceBId}`)
+      .send({ name: "Race B Updated by other's club organizer" });
+
+    expect(unknownRaceUpdateRes.statusCode).toBe(404);
+    expect(raceBUpdateRes.statusCode).toBe(404);
+
+    expect(unknownRaceUpdateRes.body).toStrictEqual(raceBUpdateRes.body);
+  });
 });
 
 afterAll(async () => {
